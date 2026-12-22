@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "premier-league-model: cards and fouls in the Premier League, measured before modelling"
+abstract: >-
+  A measurement project on cards and fouls in the Premier League, the sister of
+  ekstraklasa-model. Version 0.1 measures 3,960 matches from 2016/17 to 21 December 2026:
+  how much cards and fouls vary, how the level moves between seasons, how many referees
+  there are and how many matches a test needs. Hypotheses are written with their
+  thresholds before any calculation.
+type: software
+authors:
+  - family-names: Ruszczak
+    given-names: Marcin
+    alias: MR73BIIO
+    orcid: "https://orcid.org/0009-0004-0170-4277"
+repository-code: "https://github.com/MR73BIIO/premier-league-model"
+license: CC-BY-4.0
+version: "0.1"
+date-released: "2026-12-22"
+keywords:
+  - football
+  - sports analytics
+  - Premier League
+  - referee
+  - cards
+  - fouls
+  - sample size
+references:
+  - type: software
+    title: "ekstraklasa-model: cards and fouls in the Polish Ekstraklasa, tested on unseen matches"
+    authors:
+      - family-names: Ruszczak
+        given-names: Marcin
+    doi: 10.5281/zenodo.23363157
+  - type: data
+    title: "Premier League season files (E0)"
+    authors:
+      - name: "football-data.co.uk"
+    url: "https://www.football-data.co.uk/englandm.php"
