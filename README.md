@@ -8,7 +8,7 @@ How much do cards and fouls vary in the Premier League, what can be known about 
 
 This is the sister project of [ekstraklasa-model](https://github.com/MR73BIIO/ekstraklasa-model). The Polish league gives about 300 matches a season, and many ideas there end with "not enough data". The Premier League has ten full seasons with the referee, cards and fouls of every match. So an idea is tested here first, and then separately in Ekstraklasa. The two leagues are never mixed in one sample.
 
-**State: 22 December 2026, version 0.1.** The archive is measured. There is no model, no prediction and no result of a hypothesis here yet.
+**State: 22 December 2026, version 0.1.** The archive is measured and the first hypothesis is tested. There is no model and no prediction here yet.
 
 ## Short version
 
@@ -16,6 +16,7 @@ This is the sister project of [ekstraklasa-model](https://github.com/MR73BIIO/ek
 - **Cards: 3.65 per match, standard deviation 2.05.** Fouls: 21.54, standard deviation 5.23.
 - **The level of cards moves between seasons.** 2.99 per match in 2020/21, 4.38 in 2026/27 so far. An average over ten years is a bad baseline for today.
 - **More cards does not simply mean more fouls.** 2020/21 had the fewest cards and an average number of fouls.
+- **The referee did not pass the test.** His history lowered the error by 0.009 cards per match, the threshold was 0.03 (3,040 matches). Hypothesis [PL-1](docs/hypotheses/PL-1.md): REFUTED.
 - **To see a difference of half a card, a test needs about 270 matches in each group.** For one foul, about 440.
 
 ![Cards and fouls per match by season](docs/img/seasons.png)
@@ -44,7 +45,8 @@ Cards = yellow + red, both teams.
 | [`docs/data.md`](docs/data.md) | source, definitions, known problems in the data |
 | [`docs/method.md`](docs/method.md) | rules for every hypothesis, how many matches a test needs |
 | [`docs/hypotheses/`](docs/hypotheses/README.md) | the list of questions and their status |
-| [`measure/pl0_measure.py`](measure/pl0_measure.py) | the script behind every number on this page |
+| [`measure/pl0_measure.py`](measure/pl0_measure.py) | the script behind the archive numbers on this page |
+| [`measure/pl1_referee.py`](measure/pl1_referee.py) | the test of PL-1 |
 | [`results/`](results) | its output, the season table and the hashes of the source files |
 
 ## Run it yourself
@@ -54,9 +56,10 @@ Python 3.9 or newer, no extra packages.
 ```bash
 python3 measure/pl0_measure.py --download
 python3 measure/pl0_measure.py --until 2026-12-21
+python3 measure/pl1_referee.py
 ```
 
-The first command gets the season files from football-data.co.uk into `data/`. The second prints the numbers from this page. The file of the current season grows after every round, so without `--until` the last row will differ.
+The first command gets the season files from football-data.co.uk into `data/`. The second prints the archive numbers from this page, the third repeats the test of PL-1. The file of the current season grows after every round, so without `--until` the last row will differ. PL-1 does not use the current season.
 
 ## Rules I keep
 
@@ -72,9 +75,8 @@ The first command gets the season files from football-data.co.uk into `data/`. T
 
 ## Next
 
-1. How strong is the referee signal in the Premier League, compared with Ekstraklasa? Thresholds first.
-2. Do matches with a clear favourite have fewer cards?
-3. Collect the prices of the cards market, so that a future model can be compared with it. First check: a closing price for the 4.5 line was found in 31 of 31 matches played from 3 to 21 December 2026 (one bookmaker, Superbet).
+1. Do matches with a clear favourite have fewer cards? Thresholds first.
+2. Collect the prices of the cards market, so that a future model can be compared with it. First check: a closing price for the 4.5 line was found in all 160 matches of 2026/27 played to 21 December (one bookmaker, Superbet).
 
 ## How to cite
 

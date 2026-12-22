@@ -2,8 +2,8 @@
 
 # Findings
 
-State: 22 December 2026. Only the measurement of the archive (PL-0). No hypothesis has been calculated yet.
-All numbers come from `measure/pl0_measure.py`, output in [`results/pl0_2026-12-21.txt`](../results/pl0_2026-12-21.txt).
+State: 22 December 2026. The measurement of the archive (PL-0) and one hypothesis (PL-1).
+The numbers of PL-0 come from `measure/pl0_measure.py`, output in [`results/pl0_2026-12-21.txt`](../results/pl0_2026-12-21.txt).
 
 ## PL-0: the archive
 
@@ -30,7 +30,7 @@ All numbers come from `measure/pl0_measure.py`, output in [`results/pl0_2026-12-
 ### Referees
 - 50 names, 35 of them with at least 10 matches, 31 with at least 30, 18 with at least 100.
 - Some names with a single match look like typos in the source, see [`data.md`](data.md). They do not change the count of referees with at least 10 matches.
-- How much the referees differ from each other is not calculated here. That is the first hypothesis, and its thresholds come first.
+- How much the referees differ from each other is not calculated here. PL-1 below tests whether the referee helps to predict cards.
 
 ### How many matches a test needs
 
@@ -46,3 +46,32 @@ Two groups, 5% level, 80% power: `n per group = 16 * (standard deviation / diffe
 | 2 fouls | 110 |
 
 With 3,960 matches a split into two halves can show 0.3 cards. A rare situation, for example a derby, stays too small even with ten seasons.
+
+## PL-1: the referee and cards
+
+Rules: [`hypotheses/PL-1.md`](hypotheses/PL-1.md), committed before the calculation. Script: `measure/pl1_referee.py`, output in [`results/pl1_2026-12-22.txt`](../results/pl1_2026-12-22.txt).
+
+**Verdict: REFUTED.** Knowing the referee lowered the error by 0.009 cards per match, 0.6% of the error, on 3,040 matches. The threshold was 0.03. The 95% interval, from −0.006 to +0.025, includes zero and lies below the threshold.
+
+Mean absolute error, cards per match:
+
+| Season | League level | With the referee | Gain |
+|---|---|---|---|
+| 2018/19 | 1.500 | 1.475 | +0.025 |
+| 2019/20 | 1.598 | 1.579 | +0.020 |
+| 2020/21 | 1.390 | 1.369 | +0.021 |
+| 2021/22 | 1.653 | 1.622 | +0.031 |
+| 2022/23 | 1.582 | 1.564 | +0.018 |
+| 2023/24 | 1.739 | 1.737 | +0.003 |
+| 2024/25 | 1.785 | 1.813 | −0.028 |
+| 2025/26 | 1.627 | 1.644 | −0.017 |
+| **All** | **1.609** | **1.600** | **+0.009** |
+
+- PL-1a, gain of at least 0.03 and interval above 0: no.
+- PL-1b, gain above 0 in at least 6 of 8 seasons: yes, 6 of 8.
+- The sample was large enough: the measured spread needs 742 matches, there were 3,040.
+- For information: in Ekstraklasa 2025/26 the referee alone lowered the error by 0.067 (SE 0.027, 297 matches, a different source and a slightly different way of counting cards).
+
+What this does not say: that referees do not differ. It says that this way of using a referee's history gives almost nothing on top of the league level.
+
+**Seen after the result, so not a finding:** the gain was 0.018 to 0.031 in each of the first five seasons and close to zero or negative in the last three. If I want to test why, it needs a new hypothesis with its own thresholds and data that were not used here.

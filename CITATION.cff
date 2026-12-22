@@ -5,7 +5,8 @@ abstract: >-
   A measurement project on cards and fouls in the Premier League, the sister of
   ekstraklasa-model. Version 0.1 measures 3,960 matches from 2016/17 to 21 December 2026:
   how much cards and fouls vary, how the level moves between seasons, how many referees
-  there are and how many matches a test needs. Hypotheses are written with their
+  there are and how many matches a test needs. The first hypothesis, that the history of the
+  referee predicts cards, is refuted on 3,040 matches. Hypotheses are written with their
   thresholds before any calculation.
 type: software
 authors:

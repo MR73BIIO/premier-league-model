@@ -1,0 +1,21 @@
+test: 3040 matches, 2018-08-10 to 2026-05-24, 45 referee names, skipped rows 0
+
+MAE, cards per match
+  league level  1.6092
+  referee       1.6003
+  gain          +0.0090  95% interval [-0.0058, +0.0247], 0.6% of the error
+
+season   matches   level  referee     gain
+2018/19      380  1.4995   1.4747  +0.0247
+2019/20      380  1.5983   1.5788  +0.0195
+2020/21      380  1.3896   1.3688  +0.0208
+2021/22      380  1.6530   1.6221  +0.0309
+2022/23      380  1.5822   1.5640  +0.0182
+2023/24      380  1.7395   1.7369  +0.0026
+2024/25      380  1.7846   1.8127  -0.0282
+2025/26      380  1.6274   1.6442  -0.0168
+
+spread of the gain per match 0.292, matches needed for 0.03: 742, available 3040
+PL-1a gain >= 0.03 and interval above 0: no
+PL-1b gain above 0 in at least 6 of 8 seasons: yes (6 of 8)
+VERDICT: REFUTED

@@ -2,12 +2,12 @@
 
 # Hypotheses
 
-State: 22 December 2026. No hypothesis below has been calculated. Each one gets its own file with thresholds before any calculation.
+State: 22 December 2026. PL-1 is calculated, the rest is not. Each hypothesis gets its own file with thresholds before any calculation.
 
 | Id | Question | Status |
 |---|---|---|
 | PL-0 | How much do cards and fouls vary, how many referees, how many matches does a test need? (a measurement, not a hypothesis) | done, [findings](../findings.md) |
-| [PL-1](PL-1.md) | Does the referee predict cards in the Premier League? | WRITTEN |
+| [PL-1](PL-1.md) | Does the referee predict cards in the Premier League? | REFUTED, [result](../findings.md#pl-1-the-referee-and-cards) |
 | H-F2-PL | Do matches with a clear favourite in the match odds have fewer cards? | IDEA |
 | H-UNDER-PL | Is there a rule that finds matches with few cards? The Ekstraklasa model only finds the ones with many. | IDEA |
 | H-SD-transfer | Does a referee profile, measured the same way, behave the same in both leagues? | IDEA |

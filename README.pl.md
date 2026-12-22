@@ -8,7 +8,7 @@ Jak bardzo wahają się kartki i faule w Premier League, co da się o nich wiedz
 
 To siostrzany projekt [ekstraklasa-model](https://github.com/MR73BIIO/ekstraklasa-model). Ekstraklasa daje około 300 meczów na sezon i wiele pomysłów kończy się tam na „za mało danych”. Premier League ma dziesięć pełnych sezonów z sędzią, kartkami i faulami w każdym meczu. Dlatego pomysł sprawdzam najpierw tutaj, a potem osobno w Ekstraklasie. Obu lig nigdy nie łączę w jednej próbie.
 
-**Stan: 22 grudnia 2026, wersja 0.1.** Archiwum jest zmierzone. Nie ma tu jeszcze modelu, prognoz ani wyniku żadnej hipotezy.
+**Stan: 22 grudnia 2026, wersja 0.1.** Archiwum jest zmierzone, a pierwsza hipoteza sprawdzona. Nie ma tu jeszcze modelu ani prognoz.
 
 ## W skrócie
 
@@ -16,6 +16,7 @@ To siostrzany projekt [ekstraklasa-model](https://github.com/MR73BIIO/ekstraklas
 - **Kartki: 3,65 na mecz, odchylenie standardowe 2,05.** Faule: 21,54, odchylenie 5,23.
 - **Poziom kartek zmienia się między sezonami.** 2,99 na mecz w 2020/21, 4,38 w dotychczasowej części 2026/27. Średnia z dziesięciu lat to zły punkt odniesienia na dziś.
 - **Więcej kartek nie znaczy po prostu więcej fauli.** W sezonie 2020/21 było najmniej kartek, a fauli tyle co zwykle.
+- **Sędzia nie przeszedł testu.** Jego historia zmniejszyła błąd o 0,009 kartki na mecz, a próg wynosił 0,03 (3040 meczów). Hipoteza [PL-1](docs/pl/PL-1.md): ODRZUCONA.
 - **Żeby zobaczyć różnicę pół kartki, trzeba około 270 meczów w każdej grupie.** Dla jednego faulu około 440.
 
 ![Kartki i faule na mecz według sezonów](docs/img/seasons.pl.png)
@@ -44,7 +45,8 @@ Kartki = żółte + czerwone, obie drużyny.
 | [`docs/pl/dane.md`](docs/pl/dane.md) | źródło, definicje, znane problemy w danych |
 | [`docs/pl/metoda.md`](docs/pl/metoda.md) | zasady dla każdej hipotezy, ile meczów potrzebuje test |
 | [`docs/pl/hipotezy.md`](docs/pl/hipotezy.md) | lista pytań i ich status |
-| [`measure/pl0_measure.py`](measure/pl0_measure.py) | skrypt, z którego pochodzi każda liczba na tej stronie |
+| [`measure/pl0_measure.py`](measure/pl0_measure.py) | skrypt, z którego pochodzą liczby o archiwum na tej stronie |
+| [`measure/pl1_referee.py`](measure/pl1_referee.py) | test hipotezy PL-1 |
 | [`results/`](results) | jego wydruk, tabela sezonów i sumy kontrolne plików źródłowych |
 
 ## Uruchom samodzielnie
@@ -54,9 +56,10 @@ Python 3.9 lub nowszy, bez dodatkowych pakietów.
 ```bash
 python3 measure/pl0_measure.py --download
 python3 measure/pl0_measure.py --until 2026-12-21
+python3 measure/pl1_referee.py
 ```
 
-Pierwsze polecenie pobiera pliki sezonów z football-data.co.uk do `data/`. Drugie wypisuje liczby z tej strony. Plik bieżącego sezonu rośnie po każdej kolejce, więc bez `--until` ostatni wiersz będzie inny.
+Pierwsze polecenie pobiera pliki sezonów z football-data.co.uk do `data/`. Drugie wypisuje liczby o archiwum z tej strony, trzecie powtarza test PL-1. Plik bieżącego sezonu rośnie po każdej kolejce, więc bez `--until` ostatni wiersz będzie inny. PL-1 nie używa bieżącego sezonu.
 
 ## Zasady, których się trzymam
 
@@ -72,9 +75,8 @@ Pierwsze polecenie pobiera pliki sezonów z football-data.co.uk do `data/`. Drug
 
 ## Co dalej
 
-1. Jak silny jest sygnał sędziego w Premier League w porównaniu z Ekstraklasą? Najpierw progi.
-2. Czy mecze z wyraźnym faworytem mają mniej kartek?
-3. Zbierać kursy na kartki, żeby przyszły model dało się porównać z rynkiem. Pierwsze sprawdzenie: kurs zamknięcia linii 4,5 był w 31 z 31 meczów rozegranych od 3 do 21 grudnia 2026 (jeden bukmacher, Superbet).
+1. Czy mecze z wyraźnym faworytem mają mniej kartek? Najpierw progi.
+2. Zbierać kursy na kartki, żeby przyszły model dało się porównać z rynkiem. Pierwsze sprawdzenie: kurs zamknięcia linii 4,5 był we wszystkich 160 meczach sezonu 2026/27 rozegranych do 21 grudnia (jeden bukmacher, Superbet).
 
 ## Jak cytować
 
