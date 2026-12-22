@@ -29,6 +29,7 @@ Odchylenie standardowe pochodzi z pomiaru, nie z pamięci. Różnicę wybieram p
 | POMYSŁ | IDEA | pytanie bez progów, niczego nie wolno liczyć |
 | ZAPISANA | WRITTEN | progi i próby są w repo |
 | ZA MAŁO DANYCH | NOT ENOUGH DATA | meczów jest mniej, niż test potrzebuje, hipoteza czeka |
+| OBIECUJĄCA | PROMISING | spełniła główny próg, ale nie wszystkie |
 | POTWIERDZONA | CONFIRMED | spełniła wszystkie progi |
 | ODRZUCONA | REFUTED | meczów wystarczyło, progi niespełnione |
 

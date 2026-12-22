@@ -29,6 +29,7 @@ The standard deviation comes from the measurement, not from memory. The differen
 | IDEA | a question, no thresholds yet, nothing may be calculated |
 | WRITTEN | thresholds and samples committed |
 | NOT ENOUGH DATA | fewer matches than the test needs, it waits |
+| PROMISING | passed the main threshold, not all of them |
 | CONFIRMED | passed all thresholds |
 | REFUTED | enough matches, thresholds not met |
 
