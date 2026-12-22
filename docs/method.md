@@ -1,3 +1,5 @@
+**English** · [Polski](pl/metoda.md)
+
 # Method
 
 ## Order of work

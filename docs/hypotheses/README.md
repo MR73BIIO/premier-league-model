@@ -1,3 +1,5 @@
+**English** · [Polski](../pl/hipotezy.md)
+
 # Hypotheses
 
 State: 22 December 2026. Nothing below has been calculated. Each one gets its own file with thresholds before any calculation.

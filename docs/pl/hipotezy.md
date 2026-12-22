@@ -1,0 +1,15 @@
+[English](../hypotheses/README.md) · **Polski**
+
+# Hipotezy
+
+Stan: 22 grudnia 2026. Nic z poniższych nie zostało policzone. Każda dostanie własny plik z progami, zanim zacznę liczyć.
+
+| Id | Pytanie | Status |
+|---|---|---|
+| PL-0 | Jak bardzo wahają się kartki i faule, ilu jest sędziów, ile meczów potrzebuje test? (pomiar, nie hipoteza) | zrobione, [wyniki](wyniki.md) |
+| PL-1 | Czy sygnał sędziego w kartkach jest większy, mniejszy czy podobny jak w Ekstraklasie? | POMYSŁ |
+| H-F2-PL | Czy mecze z wyraźnym faworytem w kursach mają mniej kartek? | POMYSŁ |
+| H-UNDER-PL | Czy jest reguła, która znajduje mecze z małą liczbą kartek? Model Ekstraklasy znajduje tylko te z dużą. | POMYSŁ |
+| H-SD-transfer | Czy profil sędziego, mierzony tak samo, zachowuje się tak samo w obu ligach? | POMYSŁ |
+
+Wersja pytania o faworyta dla Ekstraklasy jest zapisana w [H-F2](https://github.com/MR73BIIO/ekstraklasa-model/blob/main/docs/hypotheses/H-F2.md) (po angielsku).

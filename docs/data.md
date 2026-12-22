@@ -1,3 +1,5 @@
+**English** · [Polski](pl/dane.md)
+
 # Data
 
 ## Source

@@ -1,3 +1,5 @@
+**English** · [Polski](pl/wyniki.md)
+
 # Findings
 
 State: 22 December 2026. Only the measurement of the archive (PL-0). No hypothesis has been calculated yet.
@@ -21,7 +23,7 @@ All numbers come from `measure/pl0_measure.py`, output in [`results/pl0_2026-12-
 - I have not tested why the level moves.
 
 ### Fouls and cards do not move together
-- 2020/21: fewest cards (2.99), but 21.77 fouls per match, slightly above the ten-year average.
+- 2020/21: fewest cards (2.99), but 21.77 fouls per match, slightly above the average of the whole archive.
 - 2021/22: fewest fouls (20.21) and more cards (3.51) than the season before.
 - This is a comparison of eleven season averages, not a test.
 

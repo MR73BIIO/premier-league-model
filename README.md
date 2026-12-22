@@ -1,3 +1,5 @@
+**English** · [Polski](README.pl.md)
+
 # premier-league-model
 
 ![Premier League match model](docs/img/cover.png)
@@ -72,11 +74,13 @@ The first command gets the season files from football-data.co.uk into `data/`. T
 
 1. How strong is the referee signal in the Premier League, compared with Ekstraklasa? Thresholds first.
 2. Do matches with a clear favourite have fewer cards?
-3. Check whether prices for the cards market can be collected for this league. Without them the model cannot be compared with the market.
+3. Collect the prices of the cards market, so that a future model can be compared with it. First check: a closing price for the 4.5 line was found in 31 of 31 matches played from 3 to 21 December 2026 (one bookmaker, Superbet).
 
 ## How to cite
 
 See [`CITATION.cff`](CITATION.cff), or use "Cite this repository" on GitHub.
+
+If the language versions differ, the English one applies.
 
 ---
 
