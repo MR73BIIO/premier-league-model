@@ -2,6 +2,8 @@
 
 # premier-league-model
 
+[![DOI](https://zenodo.org/badge/github/1507328441.svg)](https://doi.org/10.5281/zenodo.25534077)
+
 ![Model meczów Premier League](docs/img/cover.pl.png)
 
 Jak bardzo wahają się kartki i faule w Premier League, co da się o nich wiedzieć przed gwizdkiem i ile meczów trzeba, żeby odróżnić prawdziwy efekt od przypadku?
@@ -79,6 +81,8 @@ Pierwsze polecenie pobiera pliki sezonów z football-data.co.uk do `data/`. Drug
 2. Zbierać kursy na kartki, żeby przyszły model dało się porównać z rynkiem. Pierwsze sprawdzenie: kurs zamknięcia linii 4,5 był we wszystkich 160 meczach sezonu 2026/27 rozegranych do 21 grudnia (jeden bukmacher, Superbet).
 
 ## Jak cytować
+
+DOI wszystkich wersji: [10.5281/zenodo.25534077](https://doi.org/10.5281/zenodo.25534077). Wersja 0.1: [10.5281/zenodo.25534078](https://doi.org/10.5281/zenodo.25534078).
 
 Zobacz [`CITATION.cff`](CITATION.cff) albo użyj „Cite this repository” na GitHubie.
 

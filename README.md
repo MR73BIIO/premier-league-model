@@ -2,6 +2,8 @@
 
 # premier-league-model
 
+[![DOI](https://zenodo.org/badge/github/1507328441.svg)](https://doi.org/10.5281/zenodo.25534077)
+
 ![Premier League match model](docs/img/cover.png)
 
 How much do cards and fouls vary in the Premier League, what can be known about them before kick-off, and how many matches does it take to tell a real effect from luck?
@@ -79,6 +81,8 @@ The first command gets the season files from football-data.co.uk into `data/`. T
 2. Collect the prices of the cards market, so that a future model can be compared with it. First check: a closing price for the 4.5 line was found in all 160 matches of 2026/27 played to 21 December (one bookmaker, Superbet).
 
 ## How to cite
+
+DOI for all versions: [10.5281/zenodo.25534077](https://doi.org/10.5281/zenodo.25534077). Version 0.1: [10.5281/zenodo.25534078](https://doi.org/10.5281/zenodo.25534078).
 
 See [`CITATION.cff`](CITATION.cff), or use "Cite this repository" on GitHub.
 
