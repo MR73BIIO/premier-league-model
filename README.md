@@ -19,6 +19,7 @@ This is the sister project of [ekstraklasa-model](https://github.com/MR73BIIO/ek
 - **The level of cards moves between seasons.** 2.99 per match in 2020/21, 4.38 in 2026/27 so far. An average over ten years is a bad baseline for today.
 - **More cards does not simply mean more fouls.** 2020/21 had the fewest cards and an average number of fouls.
 - **The referee did not pass the test.** His history lowered the error by 0.009 cards per match, the threshold was 0.03 (3,040 matches). Hypothesis [PL-1](docs/hypotheses/PL-1.md): REFUTED.
+- **The favourite passed.** Matches with a clear favourite have 0.65 fewer cards and 2.43 fewer fouls than even matches, in each of 8 seasons. The gain in accuracy is small. Hypothesis [H-F2-PL](docs/hypotheses/H-F2-PL.md): CONFIRMED for fouls, a component for cards.
 - **To see a difference of half a card, a test needs about 270 matches in each group.** For one foul, about 440.
 
 ![Cards and fouls per match by season](docs/img/seasons.png)
@@ -49,7 +50,8 @@ Cards = yellow + red, both teams.
 | [`docs/hypotheses/`](docs/hypotheses/README.md) | the list of questions and their status |
 | [`measure/pl0_measure.py`](measure/pl0_measure.py) | the script behind the archive numbers on this page |
 | [`measure/pl1_referee.py`](measure/pl1_referee.py) | the test of PL-1 |
-| [`results/`](results) | its output, the season table and the hashes of the source files |
+| [`measure/hf2_favourite.py`](measure/hf2_favourite.py) | the test of H-F2-PL |
+| [`results/`](results) | their output, the season table and the hashes of the source files |
 
 ## Run it yourself
 
@@ -59,9 +61,10 @@ Python 3.9 or newer, no extra packages.
 python3 measure/pl0_measure.py --download
 python3 measure/pl0_measure.py --until 2026-12-21
 python3 measure/pl1_referee.py
+python3 measure/hf2_favourite.py
 ```
 
-The first command gets the season files from football-data.co.uk into `data/`. The second prints the archive numbers from this page, the third repeats the test of PL-1. The file of the current season grows after every round, so without `--until` the last row will differ. PL-1 does not use the current season.
+The first command gets the season files from football-data.co.uk into `data/`. The second prints the archive numbers from this page, the third repeats the test of PL-1, the fourth the test of H-F2-PL. The file of the current season grows after every round, so without `--until` the last row will differ. The two tests do not use the current season.
 
 ## Rules I keep
 

@@ -2,7 +2,7 @@
 
 # Wyniki
 
-Stan: 22 grudnia 2026. Pomiar archiwum (PL-0) i jedna hipoteza (PL-1).
+Stan: 22 grudnia 2026. Pomiar archiwum (PL-0) i dwie hipotezy (PL-1, H-F2-PL).
 Liczby z PL-0 pochodzą ze skryptu `measure/pl0_measure.py`, wydruk w [`results/pl0_2026-12-21.txt`](../../results/pl0_2026-12-21.txt).
 
 ## PL-0: archiwum
@@ -75,3 +75,42 @@ Reguły: [`PL-1.md`](PL-1.md), wgrane przed liczeniem. Skrypt: `measure/pl1_refe
 Czego to nie mówi: że sędziowie się nie różnią. Mówi, że taki sposób użycia historii sędziego nie daje prawie nic ponad poziom ligi.
 
 **Zauważone po wyniku, więc to nie jest wniosek:** zysk wynosił od 0,018 do 0,031 w każdym z pierwszych pięciu sezonów, a w trzech ostatnich był bliski zera albo ujemny. Jeśli zechcę sprawdzić dlaczego, potrzebna jest nowa hipoteza z własnymi progami i danymi, których tu nie użyłem.
+
+## H-F2-PL: faworyt, kartki i faule
+
+Reguły: [`H-F2-PL.md`](H-F2-PL.md), wgrane przed liczeniem. Skrypt: `measure/hf2_favourite.py`, wydruk w [`results/hf2_2026-12-22.txt`](../../results/hf2_2026-12-22.txt).
+
+**Werdykt dla kartek: POTWIERDZONA jako składnik. Werdykt dla fauli: POTWIERDZONA, wystarcza sama.** Mecze z wyraźnym faworytem mają mniej kartek i mniej fauli niż mecze wyrównane.
+
+| Na mecz | Kartki | Faule |
+|---|---|---|
+| Mecze wyrównane, średnia | 3,95 | 22,48 |
+| Mecze z wyraźnym faworytem, średnia | 3,30 | 20,04 |
+| Efekt po uwzględnieniu poziomu ligi | −0,65 | −2,43 |
+| Przedział 97,5% | od −0,85 do −0,45 | od −2,93 do −1,93 |
+| Próg a | −0,30, spełniony | −0,75, spełniony |
+| Próg b, właściwy kierunek w 6 z 8 sezonów | 8 z 8, spełniony | 8 z 8, spełniony |
+| MAE, sam poziom ligi | 1,609 | 4,193 |
+| Zysk MAE (próg c) | 0,016 (0,03), niespełniony | 0,105 (0,08), spełniony |
+
+Efekt i zysk w sezonach:
+
+| Sezon | Kartki: efekt | Kartki: zysk MAE | Faule: efekt | Faule: zysk MAE |
+|---|---|---|---|---|
+| 2018/19 | −1,03 | +0,036 | −3,27 | +0,161 |
+| 2019/20 | −0,83 | +0,038 | −3,89 | +0,171 |
+| 2020/21 | −0,54 | +0,009 | −2,33 | +0,094 |
+| 2021/22 | −0,71 | +0,033 | −2,92 | +0,132 |
+| 2022/23 | −0,58 | +0,021 | −2,82 | +0,208 |
+| 2023/24 | −0,62 | +0,013 | −2,28 | +0,135 |
+| 2024/25 | −0,28 | −0,021 | −1,45 | +0,033 |
+| 2025/26 | −0,64 | +0,002 | −0,48 | −0,094 |
+| **Razem** | **−0,65** | **+0,016** | **−2,43** | **+0,105** |
+
+- W każdej grupie jest 1008 meczów, zysk liczony jest na wszystkich 3040.
+- Dla porównania: historia sędziego (PL-1) dała w kartkach zysk 0,009.
+- W praktyce zysk jest mały: prognoza fauli myli się średnio o 4,09 zamiast o 4,19.
+
+Czego to nie mówi: że jest przewaga nad bukmacherami. Kursy na mecz są publiczne, więc ceny kartek prawdopodobnie już to zawierają. Nie mówi też, skąd efekt się bierze.
+
+**Zauważone po wyniku, więc to nie jest wniosek:** w faulach efekt był najmniejszy w dwóch ostatnich sezonach, a w 2025/26 prognoza z faworytem była gorsza od poziomu ligi (−0,094). Czy efekt nadal działa, pokaże nietknięty sezon 2026/27.

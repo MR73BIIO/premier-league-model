@@ -19,6 +19,7 @@ To siostrzany projekt [ekstraklasa-model](https://github.com/MR73BIIO/ekstraklas
 - **Poziom kartek zmienia się między sezonami.** 2,99 na mecz w 2020/21, 4,38 w dotychczasowej części 2026/27. Średnia z dziesięciu lat to zły punkt odniesienia na dziś.
 - **Więcej kartek nie znaczy po prostu więcej fauli.** W sezonie 2020/21 było najmniej kartek, a fauli tyle co zwykle.
 - **Sędzia nie przeszedł testu.** Jego historia zmniejszyła błąd o 0,009 kartki na mecz, a próg wynosił 0,03 (3040 meczów). Hipoteza [PL-1](docs/pl/PL-1.md): ODRZUCONA.
+- **Faworyt przeszedł test.** Mecze z wyraźnym faworytem mają o 0,65 kartki i o 2,43 faulu mniej niż mecze wyrównane, w każdym z 8 sezonów. Zysk w dokładności jest mały. Hipoteza [H-F2-PL](docs/pl/H-F2-PL.md): POTWIERDZONA dla fauli, składnik dla kartek.
 - **Żeby zobaczyć różnicę pół kartki, trzeba około 270 meczów w każdej grupie.** Dla jednego faulu około 440.
 
 ![Kartki i faule na mecz według sezonów](docs/img/seasons.pl.png)
@@ -49,7 +50,8 @@ Kartki = żółte + czerwone, obie drużyny.
 | [`docs/pl/hipotezy.md`](docs/pl/hipotezy.md) | lista pytań i ich status |
 | [`measure/pl0_measure.py`](measure/pl0_measure.py) | skrypt, z którego pochodzą liczby o archiwum na tej stronie |
 | [`measure/pl1_referee.py`](measure/pl1_referee.py) | test hipotezy PL-1 |
-| [`results/`](results) | jego wydruk, tabela sezonów i sumy kontrolne plików źródłowych |
+| [`measure/hf2_favourite.py`](measure/hf2_favourite.py) | test hipotezy H-F2-PL |
+| [`results/`](results) | wydruki skryptów, tabela sezonów i sumy kontrolne plików źródłowych |
 
 ## Uruchom samodzielnie
 
@@ -59,9 +61,10 @@ Python 3.9 lub nowszy, bez dodatkowych pakietów.
 python3 measure/pl0_measure.py --download
 python3 measure/pl0_measure.py --until 2026-12-21
 python3 measure/pl1_referee.py
+python3 measure/hf2_favourite.py
 ```
 
-Pierwsze polecenie pobiera pliki sezonów z football-data.co.uk do `data/`. Drugie wypisuje liczby o archiwum z tej strony, trzecie powtarza test PL-1. Plik bieżącego sezonu rośnie po każdej kolejce, więc bez `--until` ostatni wiersz będzie inny. PL-1 nie używa bieżącego sezonu.
+Pierwsze polecenie pobiera pliki sezonów z football-data.co.uk do `data/`. Drugie wypisuje liczby o archiwum z tej strony, trzecie powtarza test PL-1, czwarte test H-F2-PL. Plik bieżącego sezonu rośnie po każdej kolejce, więc bez `--until` ostatni wiersz będzie inny. Oba testy nie używają bieżącego sezonu.
 
 ## Zasady, których się trzymam
 

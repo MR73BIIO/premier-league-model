@@ -2,7 +2,7 @@
 
 # Findings
 
-State: 22 December 2026. The measurement of the archive (PL-0) and one hypothesis (PL-1).
+State: 22 December 2026. The measurement of the archive (PL-0) and two hypotheses (PL-1, H-F2-PL).
 The numbers of PL-0 come from `measure/pl0_measure.py`, output in [`results/pl0_2026-12-21.txt`](../results/pl0_2026-12-21.txt).
 
 ## PL-0: the archive
@@ -75,3 +75,42 @@ Mean absolute error, cards per match:
 What this does not say: that referees do not differ. It says that this way of using a referee's history gives almost nothing on top of the league level.
 
 **Seen after the result, so not a finding:** the gain was 0.018 to 0.031 in each of the first five seasons and close to zero or negative in the last three. If I want to test why, it needs a new hypothesis with its own thresholds and data that were not used here.
+
+## H-F2-PL: the favourite, cards and fouls
+
+Rules: [`hypotheses/H-F2-PL.md`](hypotheses/H-F2-PL.md), committed before the calculation. Script: `measure/hf2_favourite.py`, output in [`results/hf2_2026-12-22.txt`](../results/hf2_2026-12-22.txt).
+
+**Verdict for cards: CONFIRMED as a component. Verdict for fouls: CONFIRMED, enough on its own.** Matches with a clear favourite have fewer cards and fewer fouls than even matches.
+
+| Per match | Cards | Fouls |
+|---|---|---|
+| Even matches, mean | 3.95 | 22.48 |
+| Matches with a clear favourite, mean | 3.30 | 20.04 |
+| Effect, after the league level | −0.65 | −2.43 |
+| 97.5% interval | −0.85 to −0.45 | −2.93 to −1.93 |
+| Threshold a | −0.30, passed | −0.75, passed |
+| Threshold b, right direction in 6 of 8 seasons | 8 of 8, passed | 8 of 8, passed |
+| MAE, league level alone | 1.609 | 4.193 |
+| MAE gain (threshold c) | 0.016 (0.03), not passed | 0.105 (0.08), passed |
+
+Effect and gain by season:
+
+| Season | Cards: effect | Cards: MAE gain | Fouls: effect | Fouls: MAE gain |
+|---|---|---|---|---|
+| 2018/19 | −1.03 | +0.036 | −3.27 | +0.161 |
+| 2019/20 | −0.83 | +0.038 | −3.89 | +0.171 |
+| 2020/21 | −0.54 | +0.009 | −2.33 | +0.094 |
+| 2021/22 | −0.71 | +0.033 | −2.92 | +0.132 |
+| 2022/23 | −0.58 | +0.021 | −2.82 | +0.208 |
+| 2023/24 | −0.62 | +0.013 | −2.28 | +0.135 |
+| 2024/25 | −0.28 | −0.021 | −1.45 | +0.033 |
+| 2025/26 | −0.64 | +0.002 | −0.48 | −0.094 |
+| **All** | **−0.65** | **+0.016** | **−2.43** | **+0.105** |
+
+- 1,008 matches in each group, the gain is measured on all 3,040.
+- For comparison, the history of the referee (PL-1) gave cards a gain of 0.009.
+- The gain is small in everyday terms: the forecast of fouls is wrong by 4.09 on average instead of 4.19.
+
+What this does not say: that there is an edge over the bookmakers. The match odds are public, so the cards prices probably contain this already. It also does not say why the effect exists.
+
+**Seen after the result, so not a finding:** the effect on fouls was smallest in the last two seasons, and in 2025/26 the forecast with the favourite was worse than the league level (−0.094). The untouched season 2026/27 is the place to check whether the effect still holds.
